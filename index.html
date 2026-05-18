@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubblegum Grammar 🍬</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MUSIC TOGGLE -->
+<button class="music-toggle" id="musicToggle" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+ 
+<div id="splash">
+  <span class="splash-logo">🍬</span>
+  <div class="splash-title">Bubblegum Grammar</div>
+  <div class="splash-dev-card">
+    <span class="splash-dev-emoji">👨‍💻</span>
+    <div class="splash-dev-label">Developed by</div>
+    <div class="splash-dev-name">Dennis Halomoan Ambarita</div>
+    <br>
+    <div class="splash-dev-nim">NIM : 2505181081</div>
+  </div>
+  <div class="splash-dots">
+    <div class="splash-dot" style="background:#da3f8a;"></div>
+    <div class="splash-dot" style="background:#5DDBB0;"></div>
+    <div class="splash-dot" style="background:#C084FC;"></div>
+    <div class="splash-dot" style="background:#FFE566;"></div>
+    <div class="splash-dot" style="background:#70D7FF;"></div>
+  </div>
+</div>
+ 
+<div class="dev-watermark">
+  <div class="dev-avatar">👨‍💻</div>
+  <div class="dev-info">
+    <div class="dev-label">Developer</div>
+    <div class="dev-name">Dennis H. Ambarita</div>
+    <div class="dev-nim">NIM: 2505181081</div>
+  </div>
+</div>
+ 
+<div class="bg-circle" style="width:300px;height:300px;background:#FFD6EE;top:-60px;left:-80px;animation-duration:20s;"></div>
+<div class="bg-circle" style="width:200px;height:200px;background:#D6FAF0;top:10%;right:-50px;animation-duration:15s;animation-delay:-5s;"></div>
+<div class="bg-circle" style="width:180px;height:180px;background:#E9D5FF;bottom:15%;left:-40px;animation-duration:22s;animation-delay:-8s;"></div>
+<div class="bg-circle" style="width:250px;height:250px;background:#FFF3A8;bottom:-60px;right:5%;animation-duration:17s;animation-delay:-3s;"></div>
+ 
+<div id="menu" class="screen">
+  <span class="logo-emoji">🍬</span>
+  <div class="game-title">Bubblegum Grammar</div>
+  <div class="game-sub">Pop the right words & chew through every tense! 🫧</div>
+  <div class="candy-stripe">
+    <div class="candy-dot" style="background:#FF6EB4;"></div>
+    <div class="candy-dot" style="background:#5DDBB0;"></div>
+    <div class="candy-dot" style="background:#C084FC;"></div>
+    <div class="candy-dot" style="background:#FFE566;"></div>
+    <div class="candy-dot" style="background:#70D7FF;"></div>
+  </div>
+  <div class="level-heading">🍭 Pick Your Flavor!</div>
+  <div class="level-grid">
+    <button class="level-btn level-easy" onclick="startGame('beginner')">
+      <span class="level-icon">🌱</span><span class="level-name">Beginner</span><span class="level-tag">6 MIN • EASY WORDS</span>
+    </button>
+    <button class="level-btn level-hard" onclick="startGame('explorer')">
+      <span class="level-icon">🔍</span><span class="level-name">Explorer</span><span class="level-tag">4 MIN • A BIT TRICKY</span>
+    </button>
+    <button class="level-btn level-extreme" onclick="startGame('challenger')">
+      <span class="level-icon">🌟</span><span class="level-name">Challenger</span><span class="level-tag">3 MIN • FILL BLANK</span>
+    </button>
+  </div>
+  <div class="info-row">
+    <div class="info-card"><h3>🎮 How to Play</h3><p>Tap the bubblegum words in the right order to make a correct sentence. Click a jar to undo your last pick!</p></div>
+    <div class="info-card"><h3>💡 Need Help?</h3><p>Use the HINT button anytime! It shows a grammar tip to guide you. No stress — learning takes time! 🌸</p></div>
+    <div class="info-card"><h3>🌀 What You'll Learn</h3><p>Simple Present, Past, Future & more — all the basic tenses for everyday English! Perfect for beginners.</p></div>
+  </div>
+</div>
+ 
+<div id="game" class="screen">
+  <div class="hud">
+    <div class="hud-chip">⭐ <span id="scoreDisplay">0</span></div>
+    <div class="hud-sep"></div>
+    <div class="hud-chip mint">📜 <span id="qDisplay">1/10</span></div>
+    <div class="hud-sep"></div>
+    <div class="hud-chip lemon">⏰ <span id="timeDisplay">180</span>s</div>
+    <div class="hud-sep"></div>
+    <div class="hud-chip lilac">🍬 <span id="levelDisplay">Easy</span></div>
+  </div>
+  <div class="prog-wrap"><div class="prog-bar" id="progressBar" style="width:0%"></div></div>
+  <div class="challenge-card">
+    <div class="tense-badge" id="tenseBadge">Simple Present</div>
+    <h2 id="challengeTitle">Pop the bubbles in order! 🫧</h2>
+    <p id="challengeSub">Arrange the words into the correct sentence.</p>
+    <div class="fill-display" id="fillDisplay" style="display:none"></div>
+  </div>
+  <div class="hint-box" id="hintBox"><div class="hint-title">💡 Grammar Hint</div><div id="hintText"></div></div>
+  <div class="tip-strip" id="tipStrip" style="display:none"><span class="tip-icon">📖</span><span id="tipText"></span></div>
+  <div class="lab-section">
+    <div class="lab-lbl">🫙 Your Bubblegum Jars</div>
+    <div class="jars-wrap" id="jarsWrap"></div>
+  </div>
+  <div class="feedback-strip" id="feedback"></div>
+  <div class="word-bank-lbl">🍬 Bubblegum Word Shelf — pick in order!</div>
+  <div class="word-bank" id="wordBank"></div>
+  <div class="action-row">
+    <button class="btn btn-check" onclick="checkAnswer()">✅ POP IT!</button>
+    <button class="btn btn-reset" onclick="resetRound()">🔄 REDO</button>
+    <button class="btn btn-hint" onclick="toggleHint()">💡 HINT</button>
+    <button class="btn btn-skip" onclick="skipQuestion()">⏭️ SKIP (−5s)</button>
+  </div>
+</div>
+ 
+<div id="results" class="screen" style="display:none;flex-direction:column;align-items:center;justify-content:center;">
+  <span class="result-hero" id="resultEmoji">🏆</span>
+  <div class="result-title" id="resultTitle">Sugar Rush Champion!</div>
+  <div class="result-sub" id="resultSub">You nailed every bubblegum sentence!</div>
+  <div class="result-stats">
+    <div class="stat-card"><span class="stat-num" id="finalScore" style="color:var(--pink)">0</span><span class="stat-lbl">Score</span></div>
+    <div class="stat-card"><span class="stat-num" id="finalCorrect" style="color:var(--mint)">0</span><span class="stat-lbl">Correct</span></div>
+    <div class="stat-card"><span class="stat-num" id="finalWrong" style="color:#F55A5A">0</span><span class="stat-lbl">Wrong</span></div>
+    <div class="stat-card"><span class="stat-num" id="finalTime" style="color:var(--lilac)">0s</span><span class="stat-lbl">Time Left</span></div>
+  </div>
+  <button class="replay-btn" onclick="location.reload()">🍬 Play Again!</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
